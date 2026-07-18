@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Armonia Illustrata — Componi con le forme</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%B5%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-icon">🎨🎵</span>
+    <div>
+      <h1>Armonia Illustrata</h1>
+      <p class="tagline">Componi seguendo le forme: tocca un accordo e ascolta dove ti porta</p>
+    </div>
+  </div>
+
+  <div class="controls">
+    <label class="ctrl">
+      <span>Tonalità</span>
+      <select id="keySelect"></select>
+    </label>
+
+    <label class="ctrl">
+      <span>Modo</span>
+      <div class="segmented" id="modeToggle">
+        <button data-mode="major" class="active">Maggiore</button>
+        <button data-mode="minor">Minore</button>
+      </div>
+    </label>
+
+    <label class="ctrl">
+      <span>Velocità <b id="bpmLabel">84</b></span>
+      <input type="range" id="bpmSlider" min="50" max="140" value="84">
+    </label>
+
+    <label class="ctrl checkbox">
+      <input type="checkbox" id="seventhToggle">
+      <span>Settima sulla Dominante (V7)</span>
+    </label>
+
+    <label class="ctrl checkbox">
+      <input type="checkbox" id="explorerToggle">
+      <span>🧭 Accordi ospiti</span>
+    </label>
+  </div>
+</header>
+
+<section class="legend">
+  <div class="legend-item"><svg viewBox="0 0 40 40" width="26" height="26"><circle cx="20" cy="20" r="15" fill="#3d7dd8"/></svg> <b>Tonica</b> — casa, riposo</div>
+  <div class="legend-item"><svg viewBox="0 0 40 40" width="26" height="26"><rect x="6" y="6" width="28" height="28" rx="5" fill="#3f9b57"/></svg> <b>Sottodominante</b> — partenza, movimento</div>
+  <div class="legend-item"><svg viewBox="0 0 40 40" width="26" height="26"><polygon points="20,5 36,34 4,34" fill="#e0563f"/></svg> <b>Dominante</b> — tensione, vuole tornare a casa</div>
+</section>
+
+<main class="map-wrap">
+  <svg id="map" viewBox="0 0 1000 650" preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b5b95"/>
+      </marker>
+      <marker id="arrowHeadHint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#b8a6e0"/>
+      </marker>
+    </defs>
+    <g id="zoneLayer"></g>
+    <g id="pathLayer"></g>
+    <g id="hintLayer"></g>
+    <g id="nodeLayer"></g>
+  </svg>
+</main>
+
+<section class="hintbar">
+  <div id="hintText">Parti dalla <b>Tonica</b>: è casa! Tocca il cerchio grande al centro. 🏠</div>
+  <div id="chordNotes" class="chord-notes"></div>
+</section>
+
+<footer class="pathbar">
+  <div class="path-chips" id="pathChips">
+    <span class="path-empty">Il tuo percorso apparirà qui…</span>
+  </div>
+  <div class="path-actions">
+    <button id="btnPlay" class="btn primary" title="Ascolta tutto il percorso">▶ Ascolta</button>
+    <button id="btnStop" class="btn" title="Ferma" disabled>⏹</button>
+    <label class="ctrl checkbox loop-ctrl"><input type="checkbox" id="loopToggle"><span>🔁 Ripeti</span></label>
+    <button id="btnSurprise" class="btn fun" title="Scegli tu per me!">🎲 Sorprendimi</button>
+    <button id="btnUndo" class="btn" title="Togli l'ultimo accordo">↩ Annulla</button>
+    <button id="btnClear" class="btn danger" title="Cancella tutto">🗑 Ricomincia</button>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
