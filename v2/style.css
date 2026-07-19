@@ -1,0 +1,281 @@
+/* Armonia Illustrata v2 — Circle of Fifths / Magic Glue engine (standalone) */
+
+:root {
+  --bg: #14121f;
+  --card: #201c33;
+  --ink: #f1eefb;
+  --ink-soft: #a79fcb;
+  --maj: #ef5da8;
+  --min: #4fb3e8;
+  --dom7: #f2b134;
+  --path: #b98ee8;
+  --radius: 18px;
+  --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Nunito", "Avenir Next", "Segoe UI Rounded", "Comic Sans MS", "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---------- Header ---------- */
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 22px 8px;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-icon { font-size: 2rem; }
+.brand h1 { margin: 0; font-size: 1.45rem; letter-spacing: 0.3px; }
+.v2-badge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  background: var(--path);
+  color: #1a1530;
+  padding: 2px 8px;
+  border-radius: 999px;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+.tagline { margin: 2px 0 0; font-size: 0.85rem; color: var(--ink-soft); }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+}
+
+.ctrl { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; color: var(--ink-soft); }
+.ctrl > span b { color: var(--ink); }
+.ctrl input[type="range"] { width: 130px; accent-color: var(--path); }
+
+.ctrl.checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.85rem;
+  color: var(--ink);
+  cursor: pointer;
+  padding-bottom: 6px;
+}
+.ctrl.checkbox input { width: 17px; height: 17px; accent-color: var(--path); cursor: pointer; }
+
+/* ---------- Legend ---------- */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  justify-content: center;
+  padding: 4px 16px 4px;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.legend-item { display: flex; align-items: center; gap: 7px; }
+.legend-item b { color: var(--ink); }
+
+.glue-explainer {
+  max-width: 780px;
+  margin: 4px auto 8px;
+  padding: 0 20px;
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+.glue-explainer b { color: var(--ink); }
+
+/* ---------- Map ---------- */
+
+.map-wrap {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 0 14px;
+  min-height: 0;
+}
+
+#map {
+  width: 100%;
+  max-width: 820px;
+  height: auto;
+  max-height: 62vh;
+}
+
+.ring {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 1;
+}
+
+.node { cursor: pointer; }
+.node .shape {
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 2;
+  transition: transform 0.15s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.node:hover .shape { transform: scale(1.08); }
+.node:active .shape { transform: scale(0.95); }
+
+.node text {
+  text-anchor: middle;
+  fill: #1a1530;
+  pointer-events: none;
+  font-weight: 800;
+}
+.node .chord-name { font-size: 15px; }
+.node .chord-name.small { font-size: 12px; }
+.node .note-spelling { font-size: 9px; font-weight: 700; opacity: 0.75; }
+
+.node .halo {
+  fill: none;
+  stroke-width: 4;
+  opacity: 0;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.node.tier-strong .halo { animation: pulse 1.3s ease-in-out infinite; stroke: #fff; }
+.node.tier-medium .halo { animation: pulse 1.9s ease-in-out infinite; stroke: #fff; opacity: 0.7; }
+.node.tier-light .shape { stroke: rgba(255, 255, 255, 0.75); stroke-width: 2.5; }
+
+@keyframes pulse {
+  0%   { opacity: 0.95; transform: scale(1); }
+  70%  { opacity: 0;    transform: scale(1.4); }
+  100% { opacity: 0;    transform: scale(1.4); }
+}
+
+.node.active .shape {
+  stroke: #ffd94a;
+  stroke-width: 5;
+  filter: drop-shadow(0 0 10px rgba(255, 200, 40, 0.85));
+}
+
+.node.playing-now .shape {
+  stroke: #ffd94a;
+  stroke-width: 6;
+  filter: drop-shadow(0 0 14px rgba(255, 200, 40, 1));
+}
+
+.path-arrow {
+  fill: none;
+  stroke: var(--path);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+.path-badge circle { fill: var(--path); }
+.path-badge text {
+  fill: #1a1530;
+  font-size: 12px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+/* ---------- Hint bar ---------- */
+
+.hintbar {
+  margin: 4px 18px;
+  padding: 10px 18px;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-size: 0.95rem;
+  text-align: center;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Path bar ---------- */
+
+.pathbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 10px 18px 10px;
+}
+
+.path-chips {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 12px;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.path-empty { color: #6a6288; font-size: 0.88rem; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  color: #1a1530;
+  font-size: 0.85rem;
+  font-weight: 800;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+.chip .chip-n { opacity: 0.65; font-weight: 700; font-size: 0.75rem; }
+.chip.now { outline: 3px solid #ffd94a; }
+.chip-sep { color: #6a6288; font-weight: 800; }
+
+.path-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+.btn {
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  border: 0;
+  border-radius: 14px;
+  padding: 10px 16px;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 0.1s ease;
+}
+.btn:hover:not(:disabled) { transform: translateY(-2px); }
+.btn:active:not(:disabled) { transform: translateY(0); }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.btn.primary { background: var(--path); color: #1a1530; }
+.btn.fun { background: #f2a93b; color: #1a1530; }
+.btn.danger { color: #ff7a7a; }
+.loop-ctrl { padding-bottom: 0; }
+
+.v2-footer {
+  text-align: center;
+  font-size: 0.8rem;
+  padding: 4px 0 16px;
+}
+.v2-footer a { color: var(--ink-soft); }
+
+@media (max-width: 760px) {
+  .brand h1 { font-size: 1.15rem; }
+  #map { max-height: 48vh; }
+}
